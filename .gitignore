@@ -6,4 +6,5 @@ dist/
 *.log
 .DS_Store
 coverage/
+*.tsbuildinfo
 packages/db/drizzle/meta/_journal.json.bak
