@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: handit
+      POSTGRES_PASSWORD: handit
+      POSTGRES_DB: handit
+    ports:
+      - "5432:5432"
+    volumes:
+      - handit_pgdata:/var/lib/postgresql/data
+volumes:
+  handit_pgdata:
