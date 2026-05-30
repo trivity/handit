@@ -18,6 +18,19 @@ importers:
         specifier: ^2.1.0
         version: 2.1.9(@types/node@20.19.41)
 
+  apps/worker:
+    dependencies:
+      '@handit/db':
+        specifier: workspace:*
+        version: link:../../packages/db
+      '@handit/shared':
+        specifier: workspace:*
+        version: link:../../packages/shared
+    devDependencies:
+      tsx:
+        specifier: ^4.19.0
+        version: 4.22.3
+
   packages/db:
     dependencies:
       '@handit/shared':
