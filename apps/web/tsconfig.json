@@ -15,11 +15,21 @@
     "moduleResolution": "Bundler",
     "allowJs": true,
     "noEmit": true,
+    "declaration": false,
     "incremental": true,
-    "isolatedModules": true
+    "isolatedModules": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./*"]
+    }
   },
   "include": [
     "app",
+    "lib",
+    "types",
+    "auth.ts",
+    "auth.config.ts",
+    "middleware.ts",
     "next-env.d.ts",
     "next.config.ts",
     "tests",
