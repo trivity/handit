@@ -38,10 +38,16 @@ export async function acceptInvite(db: Database, token: string, userId: string, 
     throw new Error("invite_expired");
   }
   if (inv.email.toLowerCase() !== userEmail.trim().toLowerCase()) throw new Error("email_mismatch");
+  // Atomically claim: only the writer that flips pending->accepted proceeds. Closes the
+  // revoke-in-flight window (a concurrent revoke leaves status != pending => 0 rows claimed).
+  const claimed = await db.update(invites).set({ status: "accepted" })
+    .where(and(eq(invites.id, inv.id), eq(invites.status, "pending")))
+    .returning({ id: invites.id });
+  if (claimed.length === 0) throw new Error("invite_not_pending");
   const [membership] = await db.insert(memberships)
     .values({ userId, orgId: inv.orgId, role: inv.role })
     .onConflictDoNothing()
     .returning();
-  await db.update(invites).set({ status: "accepted" }).where(eq(invites.id, inv.id));
+  // already-member path returns a synthetic stub; only `.orgId`/`.role` are guaranteed.
   return membership ?? { userId, orgId: inv.orgId, role: inv.role };
 }

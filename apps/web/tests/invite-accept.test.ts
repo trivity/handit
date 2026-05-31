@@ -47,4 +47,12 @@ describe("acceptInvite (security)", () => {
     const [after] = await db.select().from(invites).where(eq(invites.id, exp.id));
     expect(after.status).toBe("expired");
   });
+
+  it("rejects a revoked invite", async () => {
+    const email = `rev-${Date.now()}@t.test`;
+    const inv = await createInvite(db, orgId, email, "member", ownerId);
+    await db.update(invites).set({ status: "revoked" }).where(eq(invites.id, inv.id));
+    const [u] = await db.insert(users).values({ email }).returning();
+    await expect(acceptInvite(db, inv.token, u.id, u.email!)).rejects.toThrow("invite_not_pending");
+  });
 });
