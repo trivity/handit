@@ -28,3 +28,20 @@ export async function createInvite(
     .returning();
   return row;
 }
+
+export async function acceptInvite(db: Database, token: string, userId: string, userEmail: string) {
+  const [inv] = await db.select().from(invites).where(eq(invites.token, token)).limit(1);
+  if (!inv) throw new Error("invite_not_found");
+  if (inv.status !== "pending") throw new Error("invite_not_pending");
+  if (isExpired(inv.expiresAt)) {
+    await db.update(invites).set({ status: "expired" }).where(eq(invites.id, inv.id));
+    throw new Error("invite_expired");
+  }
+  if (inv.email.toLowerCase() !== userEmail.trim().toLowerCase()) throw new Error("email_mismatch");
+  const [membership] = await db.insert(memberships)
+    .values({ userId, orgId: inv.orgId, role: inv.role })
+    .onConflictDoNothing()
+    .returning();
+  await db.update(invites).set({ status: "accepted" }).where(eq(invites.id, inv.id));
+  return membership ?? { userId, orgId: inv.orgId, role: inv.role };
+}
