@@ -9,11 +9,14 @@
     "start": "next start"
   },
   "dependencies": {
+    "@auth/drizzle-adapter": "^1.11.2",
     "@handit/db": "workspace:*",
     "@handit/shared": "workspace:*",
     "next": "^15.0.0",
+    "next-auth": "5.0.0-beta.31",
     "react": "^18.3.1",
-    "react-dom": "^18.3.1"
+    "react-dom": "^18.3.1",
+    "resend": "^4.0.0"
   },
   "devDependencies": {
     "@types/react": "^18.3.0",
