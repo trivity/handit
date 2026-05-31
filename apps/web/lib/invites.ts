@@ -51,3 +51,8 @@ export async function acceptInvite(db: Database, token: string, userId: string, 
   // already-member path returns a synthetic stub; only `.orgId`/`.role` are guaranteed.
   return membership ?? { userId, orgId: inv.orgId, role: inv.role };
 }
+
+export async function revokeInvite(db: Database, orgId: string, inviteId: string) {
+  await db.update(invites).set({ status: "revoked" })
+    .where(and(eq(invites.id, inviteId), eq(invites.orgId, orgId), eq(invites.status, "pending")));
+}
