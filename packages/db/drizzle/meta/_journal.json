@@ -8,6 +8,13 @@
       "when": 1780164576901,
       "tag": "0000_dear_shriek",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1780203052221,
+      "tag": "0001_dazzling_stellaris",
+      "breakpoints": true
     }
   ]
 }

@@ -42,3 +42,6 @@ export const ACTION_STATUSES = [
   "failed",
 ] as const;
 export type ActionStatus = (typeof ACTION_STATUSES)[number];
+
+export const INVITE_STATUSES = ["pending", "accepted", "revoked", "expired"] as const;
+export type InviteStatus = (typeof INVITE_STATUSES)[number];
