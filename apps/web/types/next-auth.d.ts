@@ -6,3 +6,12 @@ declare module "next-auth" {
     user: { id: string; isPlatformAdmin: boolean } & DefaultSession["user"];
   }
 }
+
+declare module "@auth/core/adapters" {
+  interface AdapterUser {
+    isPlatformAdmin: boolean;
+  }
+  interface AdapterSession {
+    activeOrgId: string | null;
+  }
+}

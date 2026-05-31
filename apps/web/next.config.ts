@@ -5,6 +5,9 @@ const config: NextConfig = {
   // @handit/db and @handit/shared are consumed as raw TS source (their package
   // exports point at .ts files), so Next must transpile them.
   transpilePackages: ["@handit/db", "@handit/shared"],
+  turbopack: {
+    resolveExtensions: [".ts", ".tsx", ".js", ".jsx", ".json", ".mjs"],
+  },
   webpack(webpackConfig) {
     // These TS-source packages use ESM-style ".js" import specifiers
     // (e.g. import "./schema.js" inside schema's own client.ts). Teach

@@ -1,7 +1,6 @@
 import NextAuth from "next-auth";
 import { DrizzleAdapter } from "@auth/drizzle-adapter";
 import { eq } from "drizzle-orm";
-import { cookies } from "next/headers";
 import { db } from "@/lib/db";
 import { users, accounts, sessions, verificationTokens } from "@handit/db";
 import { authConfig } from "@/auth.config";
@@ -20,8 +19,9 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
   session: { strategy: "database", maxAge: 60 * 60 * 24 * 7, updateAge: 60 * 60 * 24 },
   events: {
     async createUser({ user }) {
-      if (user.email && PLATFORM_ADMINS.includes(user.email.toLowerCase())) {
-        await db.update(users).set({ isPlatformAdmin: true }).where(eq(users.id, user.id!));
+      if (!user.id || !user.email) return;
+      if (PLATFORM_ADMINS.includes(user.email.toLowerCase())) {
+        await db.update(users).set({ isPlatformAdmin: true }).where(eq(users.id, user.id));
       }
     },
   },
@@ -29,17 +29,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
     ...authConfig.callbacks,
     async session({ session, user }) {
       session.user.id = user.id;
-      session.user.isPlatformAdmin = (user as { isPlatformAdmin?: boolean }).isPlatformAdmin ?? false;
-      const store = await cookies();
-      const token = store.get("authjs.session-token")?.value
-        ?? store.get("__Secure-authjs.session-token")?.value;
-      if (token) {
-        const [row] = await db.select({ activeOrgId: sessions.activeOrgId })
-          .from(sessions).where(eq(sessions.sessionToken, token)).limit(1);
-        session.activeOrgId = row?.activeOrgId ?? null;
-      } else {
-        session.activeOrgId = null;
-      }
+      session.user.isPlatformAdmin = user.isPlatformAdmin ?? false;
+      session.activeOrgId = session.activeOrgId ?? null;
       return session;
     },
   },

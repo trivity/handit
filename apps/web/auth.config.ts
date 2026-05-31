@@ -7,7 +7,7 @@ export const authConfig = {
     Google({
       authorization: { params: { prompt: "consent", access_type: "offline", response_type: "code" } },
     }),
-    Resend({ from: process.env.EMAIL_FROM }),
+    Resend(process.env.EMAIL_FROM ? { from: process.env.EMAIL_FROM } : {}),
   ],
   pages: { signIn: "/login" },
   callbacks: {
