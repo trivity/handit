@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { resolveOrgAccess, assertRole, OrgAccessError } from "../lib/auth-helpers.js";
+import { resolveOrgAccess, assertRole, OrgAccessError } from "../lib/org-access.js";
 
 const member = { userId: "u1", orgId: "o1", role: "member" as const };
 
